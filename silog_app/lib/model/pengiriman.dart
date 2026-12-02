@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'barang.dart';
 import 'gudang.dart';
 import 'pelanggan.dart';
@@ -12,6 +14,10 @@ class Pengiriman {
   final DateTime tanggalKirim;
 
   String _status;
+  double? latDiterima;
+  double? lonDiterima;
+  Uint8List? fotoBuktiBytes;
+  String? namaFotoBukti;
 
   Pengiriman({
     required this.resi,
@@ -22,6 +28,8 @@ class Pengiriman {
     required this.tanggalKirim,
     this.pelanggan,
     String status = 'Draft',
+    this.latDiterima,
+    this.lonDiterima,
   }) : _status = status; // ignore: prefer_initializing_formals
 
   /// Konstruktor bernama untuk pengiriman yang baru didaftarkan hari ini.
